@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
-/* Palette fixed by the owner. muted is the only derived value: foreground softened to stay >=4.5:1 on background and surface. */
+/* Palette fixed by the owner (cool blue-grey). muted is derived: slate-600, >=4.5:1 on background, surface-alt and surface.
+   accent-secondary (#b5c0cd) is for lines and icons only, never text. */
 :root {
-  color-scheme: dark;
-  --background: #000000;
-  --surface: #2d2d2d;
-  --accent-secondary: #a67c52;
-  --accent: #d9c5a0;
-  --foreground: #e5dfd0;
-  --accent-foreground: var(--background);
-  --muted: #b8b2a4;
-  --border: var(--surface);
+  color-scheme: light;
+  --background: #eef6ff;
+  --surface-alt: #eef6f5;
+  --surface: #dde5f0;
+  --border: #c4cde0;
+  --foreground: #1e293b;
+  --accent: #3f5573;
+  --accent-foreground: #eef6ff;
+  --accent-secondary: #b5c0cd;
+  --accent-text: var(--accent);
+  --muted: #475569;
   --border-strong: var(--accent-secondary);
 }
 
@@ -20,9 +23,11 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-secondary: var(--accent-secondary);
+  --color-accent-text: var(--accent-text);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
   --color-accent-foreground: var(--accent-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -40,7 +45,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
 }
 

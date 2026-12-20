@@ -8,9 +8,9 @@ const socials = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-surface">
+    <section id="contact" className="bg-surface-alt">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-20 md:py-28">
-        <h2 className="max-w-[65ch] text-3xl font-semibold tracking-tight text-accent">MY CONTACT.</h2>
+        <h2 className="max-w-[65ch] text-3xl font-semibold tracking-tight">MY CONTACT.</h2>
         <p className="max-w-[65ch] text-lg leading-relaxed text-muted">
           Here are several ways to get in touch with me through social media. I&apos;d love to hear from you.
           Let&apos;s work together!
@@ -22,9 +22,9 @@ export default function Contact() {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-lg border border-border-strong bg-background px-5 py-3 font-medium transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-border-strong bg-background px-5 py-3 font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
               >
-                <Icon aria-hidden className="size-5 text-accent-secondary" /> {label}
+                <Icon aria-hidden className="size-5 text-accent" /> {label}
               </a>
             </li>
           ))}

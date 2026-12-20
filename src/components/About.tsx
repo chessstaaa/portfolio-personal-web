@@ -2,11 +2,11 @@ import Photo from "./Photo";
 
 export default function About() {
   return (
-    <section id="about" className="bg-surface">
+    <section id="about" className="bg-surface-alt">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[14rem_1fr] md:gap-16 md:py-28">
       <Photo src="ImgAssets/me-about.png" className="max-w-56 md:max-w-none" />
       <div className="flex max-w-[65ch] flex-col gap-6 text-lg leading-relaxed text-muted">
-        <h2 className="text-3xl font-semibold tracking-tight text-accent">ABOUT ME:</h2>
+        <h2 className="text-3xl font-semibold tracking-tight text-foreground">ABOUT ME:</h2>
         <p>
           I am a Computer Engineering graduate from Telkom University, Bandung, currently based in Bogor. I specialize in
           Full-Stack Web Development, building end-to-end web applications with modern frontend frameworks like React,

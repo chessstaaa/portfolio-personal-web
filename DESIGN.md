@@ -1,13 +1,16 @@
 ---
 name: chessstaa portfolio
-description: Dark portfolio on pure black with a gold-sand accent for a Computer Engineering graduate working in web and data.
+description: Cool light portfolio on pale blue with blue-grey accents for a Computer Engineering graduate working in web and data.
 colors:
-  background: "#000000"
-  surface: "#2D2D2D"
-  accent-secondary: "#A67C52"
-  accent: "#D9C5A0"
-  foreground: "#E5DFD0"
-  muted: "#B8B2A4"
+  background: "#EEF6FF"
+  surface-alt: "#EEF6F5"
+  surface: "#DDE5F0"
+  border: "#C4CDE0"
+  foreground: "#1E293B"
+  accent: "#3F5573"
+  accent-foreground: "#EEF6FF"
+  accent-secondary: "#B5C0CD"
+  muted: "#475569"
 typography:
   display:
     fontFamily: "Geist, sans-serif"
@@ -40,7 +43,7 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
-    textColor: "{colors.background}"
+    textColor: "{colors.accent-foreground}"
     rounded: "{rounded.md}"
     padding: "12px 24px"
   card:
@@ -59,21 +62,22 @@ components:
 
 ## Overview
 
-A dark, quiet portfolio for recruiters who skim. Pure black carries the page, one warm sand accent marks what matters, and a copper line work holds structure. Standard layout, executed precisely: the palette is the personality, not the layout. The palette below was fixed by the owner and is the single reference; change it only in `src/app/globals.css`.
+A light, cool, professional portfolio for recruiters who skim. A pale blue carries the page, a pale mint alternates the sections, blue-grey cards and chips sit on top, and one deep blue-grey accent marks every action. Standard layout, executed precisely: the palette is the personality. The roles below were fixed by the owner and are the single reference; change values only in `src/app/globals.css`. The page is light only (`color-scheme: light`).
 
 ## Colors
 
 All colors are tokens in `src/app/globals.css` and reach components as Tailwind classes. Components never contain hex values.
 
-- **Background `#000000`** (`bg-background`): the page, and the fill of cards that sit on a surface section.
-- **Surface `#2D2D2D`** (`bg-surface`): navbar, cards, chips, and every second section (About, Portfolio, Contact) so sections alternate against the black ones.
-- **Accent `#D9C5A0`** (`text-accent`, `bg-accent`): the primary accent. Buttons, section headings, the role line, company names, the active nav link, and hover states.
-- **Accent secondary `#A67C52`** (`border-strong`, `text-accent-secondary`): lines and icons only. Card and chip borders, the navbar rule, and tech and social icons. It reaches 3.7:1 on surface, so it never carries text.
-- **Foreground `#E5DFD0`** (`text-foreground`): main text.
-- **Muted `#B8B2A4`** (`text-muted`): the one derived value, a softened foreground for secondary text. 9.9:1 on background, 6.5:1 on surface.
-- **Accent foreground**: text on the primary accent is the background black, 12.4:1.
+- **Background `#EEF6FF`** (`bg-background`): the page, the navbar, and the fill of cards that sit on a mint section.
+- **Surface alt `#EEF6F5`** (`bg-surface-alt`): every second section (About, Portfolio, Contact).
+- **Surface `#DDE5F0`** (`bg-surface`): cards and chips.
+- **Border `#C4CDE0`** (`border-border`): thin borders on chips.
+- **Foreground `#1E293B`** (`text-foreground`): main text and headings.
+- **Accent `#3F5573`** (`bg-accent`, `text-accent`, `text-accent-text`): primary buttons, active nav link, hover fills, links, role line, company names, tech icons. Text on a fill is `accent-foreground` `#EEF6FF` (7.0:1).
+- **Accent secondary `#B5C0CD`** (`border-border-strong`): lines only: card, button and navbar borders. 1.7:1 on background, so it never carries text or essential icons.
+- **Muted `#475569`** (`text-muted`): secondary text. 7.0:1 on background, 6.9:1 on mint, 6.0:1 on surface.
 
-Contrast on tested pairs: text 15.8:1 on background and 10.4:1 on surface; accent 12.4:1 and 8.2:1.
+Derived values: `muted` and `accent-foreground` are the only colors not in the owner's list. Accent as text: 7.0:1 on background, 6.9:1 on mint, 6.0:1 on surface. Foreground: 13.4:1, 13.3:1, 11.5:1. All reading text clears WCAG AA.
 
 ## Typography
 
@@ -81,7 +85,7 @@ Geist (via `next/font`) throughout. Display capped at 4.5rem with -0.025em track
 
 ## Layout
 
-One 72rem column, 24px side padding, 112px of vertical padding per section on desktop. Sections alternate black and surface full-bleed; there are no divider rules between them. The navbar is sticky on surface with a copper rule beneath.
+One 72rem column, 24px side padding, 112px of vertical padding per section on desktop. Sections alternate off-white and surface full-bleed; there are no divider rules between them. The navbar is sticky on the background with a thin blue-grey rule beneath.
 
 ## Shapes
 
@@ -89,16 +93,17 @@ One 72rem column, 24px side padding, 112px of vertical padding per section on de
 
 ## Components
 
-- **Primary button:** accent fill, black text, 8px radius; brightens slightly on hover. Used once per context (My Portfolio, Repository).
-- **Secondary button / social link / chip:** copper border, surface or background fill, foreground text; border and text turn accent on hover.
-- **Card:** surface fill with a copper border. On a surface section the card uses the background fill instead, so it still separates.
-- **Nav link:** muted by default, accent when its section is in view.
-- **Photo slot:** shows the photo, or a dashed copper placeholder until the file exists in `public/`.
+- **Primary button:** accent fill, `accent-foreground` text, 8px radius; brightens on hover. Used once per context (My Portfolio, Repository).
+- **Secondary button / social link:** thin blue-grey border, background fill; on hover the fill turns accent with light text.
+- **Chip:** surface fill, 1px `border` color, no heavy outline.
+- **Card:** surface fill with a thin blue-grey border. On a mint section the card uses the background fill.
+- **Nav link:** muted by default; accent fill with light text when its section is in view.
+- **Photo slot:** shows the photo, or a dashed placeholder until the file exists in `public/`.
+- **Focus ring:** 2px accent, offset 3px, on every focusable element.
 
 ## Do's and Don'ts
 
 - Do keep every color a token; add new ones in `globals.css`, not in components.
-- Do use the accent for one thing per area, and copper only for lines and icons.
-- Don't put copper text on the surface; it falls below 4.5:1.
-- Don't add a light theme without a new brief; the page is dark only (`color-scheme: dark`).
+- Don't set text in accent secondary (`#B5C0CD`); it is for lines only.
+- Don't add a dark theme without a new brief.
 - Don't add gradients, glows, or shadows; depth comes from surface versus background.
