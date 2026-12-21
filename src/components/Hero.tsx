@@ -20,10 +20,10 @@ export default function Hero() {
         </p>
         {/* shortcut: CV button removed until the file exists; restore it as <a href="/cv.pdf"> beside this one. */}
         <a
-          href="#portfolio"
+          href="#projects"
           className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-accent bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition hover:brightness-110 md:w-auto lg:text-base"
         >
-          MY PORTFOLIO <FaArrowDown aria-hidden />
+          MY PROJECTS <FaArrowDown aria-hidden />
         </a>
       </div>
       <Photo src="ImgAssets/me-hero.jpg" priority className="max-w-sm justify-self-center sm:max-w-md md:max-w-none" />

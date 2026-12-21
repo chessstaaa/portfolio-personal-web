@@ -21,7 +21,22 @@ export default function Experience() {
           <div className="flex flex-col gap-1">
             <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{e.role}</h3>
             <p className="font-medium text-accent-text">{e.company}</p>
+            {e.type && (
+              <p className="text-sm font-medium text-muted">
+                {e.type}{e.program ? ` · ${e.program}` : ""}
+              </p>
+            )}
             <p className="mt-3 max-w-[65ch] leading-relaxed text-muted">{e.description}</p>
+            {(e.type === "Internship" || e.type === "Bootcamp") && e.certificateUrl && (
+              <a
+                href={e.certificateUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-flex w-fit items-center rounded-lg border border-accent bg-accent px-5 py-2.5 font-medium text-accent-foreground transition hover:brightness-110"
+              >
+                View Certificate
+              </a>
+            )}
           </div>
           <div className="text-sm font-medium text-muted md:text-right">
             <p className="tabular-nums text-foreground">{e.period}</p>
