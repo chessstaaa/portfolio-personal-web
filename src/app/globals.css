@@ -1,20 +1,19 @@
 @import "tailwindcss";
 
-/* Palette fixed by the owner (cool blue-grey). muted is derived: slate-600, >=4.5:1 on background, surface-alt and surface.
-   accent-secondary (#b5c0cd) is for lines and icons only, never text. */
+/* Monochrome neutral palette fixed by the owner. #e1e2e4 and #d2d5d8 are fills and lines only, never text.
+   Contrast: foreground 15.6:1 on background, muted 5.7:1 on background and 4.6:1 on surface. */
 :root {
   color-scheme: light;
-  --background: #eef6ff;
-  --surface-alt: #eef6f5;
-  --surface: #dde5f0;
-  --border: #c4cde0;
-  --foreground: #1e293b;
-  --accent: #3f5573;
-  --accent-foreground: #eef6ff;
-  --accent-secondary: #b5c0cd;
+  --background: #f8f9fa;
+  --surface-alt: #e1e2e4;
+  --surface: #e1e2e4;
+  --border: #d2d5d8;
+  --foreground: #1f2328;
+  --accent: #1f2328;
+  --accent-foreground: #f8f9fa;
   --accent-text: var(--accent);
-  --muted: #475569;
-  --border-strong: var(--accent-secondary);
+  --muted: #5b6470;
+  --border-strong: var(--border);
 }
 
 @theme inline {
@@ -22,7 +21,6 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-secondary: var(--accent-secondary);
   --color-accent-text: var(--accent-text);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);

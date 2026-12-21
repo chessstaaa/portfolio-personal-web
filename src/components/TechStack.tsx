@@ -3,20 +3,23 @@
 import { useState } from "react";
 import { skills } from "@/data/skills";
 
-const MOBILE_VISIBLE = 10;
+const MOBILE_VISIBLE = 12;
+const TABLET_VISIBLE = 16;
 
 export default function TechStack() {
   const [showAll, setShowAll] = useState(false);
 
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-      <h2 className="mb-10 text-3xl font-semibold tracking-tight">TECH STACK</h2>
-      <ul id="tech-stack-list" className="flex flex-wrap gap-3">
+      <h2 className="mb-10 text-3xl font-bold tracking-tight">TECH STACK</h2>
+      <ul id="tech-stack-list" className="flex flex-wrap justify-center gap-3">
         {skills.map(({ name, icon: Icon, mono }, i) => (
-          // Collapsing only applies on small screens, as on the old site.
+          // Show 10 items on mobile and 14 on tablet until the list is expanded.
           <li
             key={name}
-            className={`${!showAll && i >= MOBILE_VISIBLE ? "max-sm:hidden" : ""} flex items-center gap-2.5 rounded-lg border border-border bg-surface px-4 py-2.5 font-medium`}
+            className={`${!showAll && i >= MOBILE_VISIBLE ? "max-sm:hidden" : ""} ${
+              !showAll && i >= TABLET_VISIBLE ? "sm:max-md:hidden" : ""
+            } flex items-center gap-2.5 rounded-lg bg-surface px-4 py-2.5 text-xs lg:text-base font-medium`}
           >
             {Icon ? (
               <Icon aria-hidden className="size-5 shrink-0 text-accent-text" />
@@ -29,7 +32,7 @@ export default function TechStack() {
           </li>
         ))}
       </ul>
-      <div className="mt-6 sm:hidden">
+      <div className="mt-6 flex justify-center md:hidden">
         <button
           type="button"
           aria-controls="tech-stack-list"

@@ -1,16 +1,15 @@
 ---
 name: chessstaa portfolio
-description: Cool light portfolio on pale blue with blue-grey accents for a Computer Engineering graduate working in web and data.
+description: Clean monochrome neutral portfolio on off-white with a near-black accent for a Computer Engineering graduate working in web and data.
 colors:
-  background: "#EEF6FF"
-  surface-alt: "#EEF6F5"
-  surface: "#DDE5F0"
-  border: "#C4CDE0"
-  foreground: "#1E293B"
-  accent: "#3F5573"
-  accent-foreground: "#EEF6FF"
-  accent-secondary: "#B5C0CD"
-  muted: "#475569"
+  background: "#F8F9FA"
+  surface-alt: "#E1E2E4"
+  surface: "#E1E2E4"
+  border: "#D2D5D8"
+  foreground: "#1F2328"
+  accent: "#1F2328"
+  accent-foreground: "#F8F9FA"
+  muted: "#5B6470"
 typography:
   display:
     fontFamily: "Geist, sans-serif"
@@ -62,22 +61,21 @@ components:
 
 ## Overview
 
-A light, cool, professional portfolio for recruiters who skim. A pale blue carries the page, a pale mint alternates the sections, blue-grey cards and chips sit on top, and one deep blue-grey accent marks every action. Standard layout, executed precisely: the palette is the personality. The roles below were fixed by the owner and are the single reference; change values only in `src/app/globals.css`. The page is light only (`color-scheme: light`).
+A light, clean, professional monochrome portfolio for recruiters who skim. Off-white carries the page, a light grey alternates the sections and fills cards and chips, and near-black marks text and every action. No other hue exists. Hierarchy comes from type size and weight, spacing, and thin borders. The roles below were fixed by the owner and are the single reference; change values only in `src/app/globals.css`. The page is light only (`color-scheme: light`).
 
 ## Colors
 
 All colors are tokens in `src/app/globals.css` and reach components as Tailwind classes. Components never contain hex values.
 
-- **Background `#EEF6FF`** (`bg-background`): the page, the navbar, and the fill of cards that sit on a mint section.
-- **Surface alt `#EEF6F5`** (`bg-surface-alt`): every second section (About, Portfolio, Contact).
-- **Surface `#DDE5F0`** (`bg-surface`): cards and chips.
-- **Border `#C4CDE0`** (`border-border`): thin borders on chips.
-- **Foreground `#1E293B`** (`text-foreground`): main text and headings.
-- **Accent `#3F5573`** (`bg-accent`, `text-accent`, `text-accent-text`): primary buttons, active nav link, hover fills, links, role line, company names, tech icons. Text on a fill is `accent-foreground` `#EEF6FF` (7.0:1).
-- **Accent secondary `#B5C0CD`** (`border-border-strong`): lines only: card, button and navbar borders. 1.7:1 on background, so it never carries text or essential icons.
-- **Muted `#475569`** (`text-muted`): secondary text. 7.0:1 on background, 6.9:1 on mint, 6.0:1 on surface.
+- **Background `#F8F9FA`** (`bg-background`): the page, the navbar, and the fill of cards that sit on a grey section.
+- **Surface alt `#E1E2E4`** (`bg-surface-alt`): every second section (About, Portfolio, Contact). Used sparingly.
+- **Surface `#E1E2E4`** (`bg-surface`): cards and chips. Chips have no border.
+- **Border `#D2D5D8`** (`border-border`, `border-border-strong`): thin borders, rules, hover lines. Never text.
+- **Foreground `#1F2328`** (`text-foreground`): main text and headings.
+- **Accent `#1F2328`** (`bg-accent`, `text-accent`, `text-accent-text`): same value as foreground. Primary buttons, active nav link, hover fills, icons. Text on a fill is `accent-foreground` `#F8F9FA` (15.6:1).
+- **Muted `#5B6470`** (`text-muted`): secondary text. 5.7:1 on background, 4.6:1 on surface.
 
-Derived values: `muted` and `accent-foreground` are the only colors not in the owner's list. Accent as text: 7.0:1 on background, 6.9:1 on mint, 6.0:1 on surface. Foreground: 13.4:1, 13.3:1, 11.5:1. All reading text clears WCAG AA.
+`#E1E2E4` and `#D2D5D8` are never text colors. Foreground is 15.6:1 on background and 12.2:1 on surface. All reading text clears WCAG AA (4.5:1).
 
 ## Typography
 
@@ -85,7 +83,7 @@ Geist (via `next/font`) throughout. Display capped at 4.5rem with -0.025em track
 
 ## Layout
 
-One 72rem column, 24px side padding, 112px of vertical padding per section on desktop. Sections alternate off-white and surface full-bleed; there are no divider rules between them. The navbar is sticky on the background with a thin blue-grey rule beneath.
+One 72rem column, 24px side padding, 112px of vertical padding per section on desktop. Sections alternate background and surface full-bleed; there are no divider rules between them. The navbar is sticky on the background with a thin border rule beneath.
 
 ## Shapes
 
@@ -94,9 +92,9 @@ One 72rem column, 24px side padding, 112px of vertical padding per section on de
 ## Components
 
 - **Primary button:** accent fill, `accent-foreground` text, 8px radius; brightens on hover. Used once per context (My Portfolio, Repository).
-- **Secondary button / social link:** thin blue-grey border, background fill; on hover the fill turns accent with light text.
-- **Chip:** surface fill, 1px `border` color, no heavy outline.
-- **Card:** surface fill with a thin blue-grey border. On a mint section the card uses the background fill.
+- **Secondary button / social link:** thin border, background fill; on hover the fill turns accent with light text.
+- **Chip:** surface fill, no border.
+- **Card:** surface fill with a thin border. On a grey section the card uses the background fill.
 - **Nav link:** muted by default; accent fill with light text when its section is in view.
 - **Photo slot:** shows the photo, or a dashed placeholder until the file exists in `public/`.
 - **Focus ring:** 2px accent, offset 3px, on every focusable element.
@@ -104,6 +102,7 @@ One 72rem column, 24px side padding, 112px of vertical padding per section on de
 ## Do's and Don'ts
 
 - Do keep every color a token; add new ones in `globals.css`, not in components.
-- Don't set text in accent secondary (`#B5C0CD`); it is for lines only.
+- Don't set text in `#E1E2E4` or `#D2D5D8`; they are for fills and lines only.
+- Don't add any accent hue; hierarchy comes from size, weight, spacing and thin borders.
 - Don't add a dark theme without a new brief.
 - Don't add gradients, glows, or shadows; depth comes from surface versus background.
