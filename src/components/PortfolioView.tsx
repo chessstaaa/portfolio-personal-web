@@ -30,7 +30,7 @@ export default function PortfolioView({ projects }: { projects: (Project & { has
                 alt={`${project.title} project screenshot`}
                 width={1200}
                 height={900}
-                className="aspect-[4/3] w-full border-b border-border-strong object-cover md:h-full md:border-b-0 md:border-r"
+                className="aspect-4/3 w-full border-b border-border-strong object-cover md:h-full md:border-b-0 md:border-r"
               />
             )}
             <div className="flex flex-col justify-center gap-4 p-6 md:p-10">

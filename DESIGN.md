@@ -72,18 +72,23 @@ All colors are tokens in `src/app/globals.css` and reach components as Tailwind 
 - **Surface `#E1E2E4`** (`bg-surface`): cards and chips. Chips have no border.
 - **Border `#D2D5D8`** (`border-border`, `border-border-strong`): thin borders, rules, hover lines. Never text.
 - **Foreground `#1F2328`** (`text-foreground`): main text and headings.
-- **Accent `#1F2328`** (`bg-accent`, `text-accent`, `text-accent-text`): same value as foreground. Primary buttons, active nav link, hover fills, icons. Text on a fill is `accent-foreground` `#F8F9FA` (15.6:1).
+- **Accent `#1F2328`** (`bg-accent`, `text-accent`, `text-accent-text`): same value as foreground. Primary buttons and icons. Text on an accent fill is `accent-foreground` `#F8F9FA` (15.6:1).
+- **Interactive neutral fill `#E1E2E4`** (`bg-surface-alt`): hovered navigation links and the current section link use this fill with foreground text; it replaces the accent fill for these states.
 - **Muted `#5B6470`** (`text-muted`): secondary text. 5.7:1 on background, 4.6:1 on surface.
 
 `#E1E2E4` and `#D2D5D8` are never text colors. Foreground is 15.6:1 on background and 12.2:1 on surface. All reading text clears WCAG AA (4.5:1).
 
 ## Typography
 
-Geist (via `next/font`) throughout. Display capped at 4.5rem with -0.025em tracking, section headings 1.875rem, body 1.125rem at a 65ch measure, and 10px bold for the monogram tiles in Tech Stack. Names and section titles are set in capitals as in the source copy.
+Geist (via `next/font`) throughout. Display scales from 3rem on mobile to 4.5rem on large screens, with -0.025em tracking. Section headings are 1.875rem. Body text scales from 0.875rem on mobile to 1.125rem on large screens, with a 65ch measure where appropriate. Tech Stack monogram tiles use 10px bold text. Names and section titles are set in capitals as in the source copy.
 
 ## Layout
 
-One 72rem column, 24px side padding, 112px of vertical padding per section on desktop. Sections alternate background and surface full-bleed; there are no divider rules between them. The navbar is sticky on the background with a thin border rule beneath.
+One 72rem column with 24px side padding. Sections use 80px vertical padding on mobile and 112px from the medium breakpoint. Sections alternate background and surface full-bleed; there are no divider rules between them.
+
+The navbar is sticky, 64px tall, and has a thin border rule beneath. Below 1024px it uses a hamburger that opens a vertical menu; at wider sizes the menu is horizontal. The mobile menu has 8px between links and the desktop menu has 6px. The active section is determined by the section crossing a marker around 40% down the viewport, with the final section selected at page end.
+
+The Hero section fills at least the viewport below the navbar. Below 768px it stacks its content and photo, constrains and centers the text block, and makes the portfolio button full width. At 768px it switches to a two-column layout with 60px vertical padding; at 1024px the columns become asymmetric. The About section stacks below 768px and centers its photo; from 768px it places the photo on the left beside the text.
 
 ## Shapes
 
@@ -91,11 +96,12 @@ One 72rem column, 24px side padding, 112px of vertical padding per section on de
 
 ## Components
 
-- **Primary button:** accent fill, `accent-foreground` text, 8px radius; brightens on hover. Used once per context (My Portfolio, Repository).
+- **Primary button:** accent fill, `accent-foreground` text, 8px radius; brightens on hover. Used for primary actions. The Hero portfolio button is full width below 768px and content-width at larger sizes.
 - **Secondary button / social link:** thin border, background fill; on hover the fill turns accent with light text.
-- **Chip:** surface fill, no border.
+- **Chip:** surface fill, no border, 8px radius.
 - **Card:** surface fill with a thin border. On a grey section the card uses the background fill.
-- **Nav link:** muted by default; accent fill with light text when its section is in view.
+- **Nav link:** muted by default; hover and active section use a surface-alt fill with foreground text. The Contact Me link is a persistent accent-filled CTA; its hover fill is surface-alt.
+- **Tech Stack:** chips wrap and are centered. The collapsed list shows 12 items below 640px and 16 items from 640px to 767px; at 768px and above it shows all items. Below 768px, a centered Show all / Show less button toggles the full list.
 - **Photo slot:** shows the photo, or a dashed placeholder until the file exists in `public/`.
 - **Focus ring:** 2px accent, offset 3px, on every focusable element.
 

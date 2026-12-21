@@ -14,7 +14,7 @@ export default function TechStack() {
       <h2 className="mb-10 text-3xl font-bold tracking-tight">TECH STACK</h2>
       <ul id="tech-stack-list" className="flex flex-wrap justify-center gap-3">
         {skills.map(({ name, icon: Icon, mono }, i) => (
-          // Show 10 items on mobile and 14 on tablet until the list is expanded.
+          // Show 12 items on mobile and 16 on tablet until the list is expanded.
           <li
             key={name}
             className={`${!showAll && i >= MOBILE_VISIBLE ? "max-sm:hidden" : ""} ${
