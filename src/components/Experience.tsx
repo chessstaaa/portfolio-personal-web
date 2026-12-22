@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { experiences } from "@/data/experiences";
+import { skills } from "@/data/skills";
 import CarouselControls from "./CarouselControls";
 import { useSwipe } from "./useSwipe";
 
@@ -26,13 +27,37 @@ export default function Experience() {
                 {e.type}{e.program ? ` · ${e.program}` : ""}
               </p>
             )}
-            <p className="mt-3 max-w-[65ch] leading-relaxed text-muted">{e.description}</p>
+            <p className="mt-4 max-w-[65ch] leading-relaxed text-muted text-justify">{e.description}</p>
+            {e.technologies && e.technologies.length > 0 && (
+              <ul aria-label="Technologies used" className="mt-4 flex flex-wrap gap-3">
+                {e.technologies.map((technology) => {
+                  const skill = skills.find(({ name }) => name === technology);
+                  if (!skill) return null;
+
+                  const Icon = skill.icon;
+                  return (
+                    <li key={technology} aria-label={technology} title={technology}>
+                      {Icon ? (
+                        <Icon aria-hidden className="size-6 text-accent-text" />
+                      ) : (
+                        <span
+                          aria-hidden
+                          className="grid size-6 place-items-center rounded border border-accent-text px-0.5 text-[9px] font-bold leading-none text-accent-text"
+                        >
+                          {skill.mono}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
             {(e.type === "Internship" || e.type === "Bootcamp") && e.certificateUrl && (
               <a
                 href={e.certificateUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 inline-flex w-fit items-center rounded-lg border border-accent bg-accent px-5 py-2.5 font-medium text-accent-foreground transition hover:brightness-110"
+                className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-accent bg-accent px-5 py-2.5 font-medium text-accent-foreground transition hover:brightness-110 md:w-fit"
               >
                 View Certificate
               </a>

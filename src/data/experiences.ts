@@ -7,14 +7,23 @@ export type Experience = {
   type?: "Internship" | "Bootcamp";
   program?: string;
   certificateUrl?: string;
+  technologies?: string[];
 };
 
 const placeholder =
   "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum, sed explicabo, voluptates nemo fuga repellat, beatae mollitia iusto nostrum minima error. Doloribus vitae laboriosam deleniti ratione possimus officiis facilis ipsam?";
+  
+const data_science_experiences =
+  "Enrolled in an intensive Data Science & Machine Learning bootcamp covering analytics, ML deployment, big data, and AI systems, where I analyzed data with Python/SQL/PostgreSQL and built Tableau dashboards, engineered supervised/unsupervised models deployed via Streamlit/Hugging Face, and built data pipelines and deep learning/NLP/CV workflows using Docker, Airflow, Spark, Elasticsearch, Great Expectations, TensorFlow, and AWS, delivering real-case projects with interactive analytics dashboards, clean data pipelines, and lightweight model prototypes."
 
-export const experiences: Experience[] = [
-  { role: "Graphic Designer", company: "PT. Art Indonesia", description: placeholder, location: "North Jakarta", period: "2022-2023", type: "Internship" },
-  { role: "Student", company: "Purwadhika", description: placeholder, location: "South Jakarta", period: "2024-2025", type: "Bootcamp", program: "UI/UX Design" },
-  { role: "Student", company: "Purwadhika", description: placeholder, location: "South Jakarta", period: "2024-2025", type: "Bootcamp", program: "Frontend Development" },
-  { role: "Student", company: "Purwadhika", description: placeholder, location: "South Jakarta", period: "2024-2025", type: "Bootcamp", program: "Backend Development" },
+const full_stack_experiences =
+  "Enrolled in an intensive full-stack web development bootcamp covering programming fundamentals (Git/GitHub, OOP, data structures), frontend engineering, backend architecture, Docker, TDD, and CI/CD workflows, where I built responsive React/Next.js apps with SEO, state management, and form validation alongside Express REST APIs, database design with ORM, RBAC authentication, and caching/debugging, delivering containerized and cloud-deployed projects with smooth UI rendering, SEO-ready pages, and consistent backend data flow."
+
+const jict_experiences =
+  "Working as a Hardware & Communication Analyst intern to evaluate an OCR-based container gate system, I mapped its components, architecture, and business workflows through on-site observations and analyzed how it detects container IDs, damage, and transaction data for validation, concluding with a consolidated report documenting key findings and actionable recommendations for verification reliability."
+
+  export const experiences: Experience[] = [
+  { role: "Trainee", company: "Hacktiv8 Indonesia", description: data_science_experiences, location: "South Jakarta", period: "OCT 2026 - DEC 2026", type: "Bootcamp", program: "Data Science and Machine Learning", certificateUrl: "https://drive.google.com/file/d/1d2dzJIOZUAaH417RDh1fqEh7BFQ9WL00/view?usp=sharing", technologies: ["Python", "SQL", "PostgreSQL", "Pandas", "NumPy", "Seaborn", "Tableau", "Scikit-learn", "SciPy", "TensorFlow", "Streamlit", "Docker", "Elasticsearch", "Great Expectations", "Apache Airflow", "AWS"]},
+  { role: "Trainee", company: "Purwadhika Digital School", description: full_stack_experiences, location: "Remote", period: "OCT 2025 - DEC 2025", type: "Bootcamp", program: "Full-Stack Web Development", certificateUrl: "https://drive.google.com/file/d/1RJqdD7hBEsc9AIhpQxWGp4wWCjktT8RC/view?usp=sharing", technologies: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Node.js", "Express.js", "REST API", "Postgres", "MySQL", "Supabase", "Prisma", "Docker", "Vercel"]},
+  { role: "Hardware & Communication Analyst Intern", company: "PT. Jakarta International Container Terminal", description: jict_experiences, location: "North Jakarta", period: "JUL 2025 - AUG 2025", type: "Internship", certificateUrl: "https://drive.google.com/file/d/1FMoxYOYMib-IcljLAO5TO6jN6KC-oPg-/view?usp=sharing"},
 ];
