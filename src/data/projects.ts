@@ -10,20 +10,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Personal Website",
+    title: "Company Website",
     category: "Web Design",
     date: "NOV 2025",
     description:
-      "This is my personal portfolio website showcasing my background, projects, and tech skills. It's designed with a clean and responsive layout for easy navigation.",
-    image: "ImgAssets/personal-porto-web.png",
-    repo: "https://github.com/chessstaaa/portfolio-web",
+      "A frontend website inspired by the official 2025 Red Bull Racing F1 Team design, featuring a modern look, smooth animations, and a professional feel focused on aesthetics and user experience.",
+    image: "ImgAssets/company-web.png",
+    repo: "https://github.com/chessstaaa/company-website",
+    demo: "https://company-website-rbr.vercel.app/"
   },
   {
-    title: "Sample Project",
-    category: "Placeholder",
-    date: "TBD",
+    title: "RYBtravel Website",
+    category: "Web Design",
+    date: "MAR 2025",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus tincidunt, justo non posuere consequat, neque augue malesuada erat, in facilisis lorem mi a libero. Curabitur vitae lectus sed velit tempor consequat. Integer dignissim, arcu in volutpat luctus, urna massa blandit justo, at posuere ipsum erat a neque. Donec euismod, sapien at tincidunt interdum, nibh erat tincidunt mauris, vel tincidunt augue lorem sed nisl.",
-    image: "ImgAssets/sample-project.png",
+      "RYBtravel is an interactive map website showing travel and bus agencies around Greater Bandung. It’s built with React.js, Tailwind CSS, and Leaflet, using Google Maps and scraped data stored in a MySQL database.",
+    image: "ImgAssets/rybtravel-web.png",
+    repo: "https://github.com/chessstaaa/rybtravel-website",
+    demo: "https://rybtravel-website.vercel.app/"
   },
 ];

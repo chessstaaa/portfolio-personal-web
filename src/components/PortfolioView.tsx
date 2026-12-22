@@ -54,11 +54,11 @@ export default function PortfolioView({ projects }: { projects: (Project & { has
                     rel="noreferrer"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-base font-medium text-accent-foreground transition hover:brightness-110 md:w-auto md:text-xs lg:text-base"
                   >
-                    <FaGithub aria-hidden /> REPOSITORY
+                    <FaGithub aria-hidden /> Repository
                   </a>
                 )}
                 {project.demo && (
-                  <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center rounded-lg border border-border-strong px-5 py-2.5 font-medium transition-colors hover:bg-accent hover:text-accent-foreground md:w-auto">
+                  <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center rounded-lg border border-border-strong px-5 py-2.5 font-medium transition-colors hover:bg-accent hover:text-accent-foreground md:w-auto md:text-xs lg:text-base">
                     Live Demo
                   </a>
                 )}
