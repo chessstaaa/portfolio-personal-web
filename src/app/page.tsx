@@ -1,5 +1,4 @@
 import About from "@/components/About";
-import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -17,7 +16,6 @@ export default function Home() {
         <TechStack />
         <Portfolio />
         <Experience />
-        <Contact />
       </main>
       <Footer />
     </>

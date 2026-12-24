@@ -8,6 +8,9 @@ export function useSwipe(onPrev: () => void, onNext: () => void) {
       const t = e.touches[0];
       start.current = { x: t.clientX, y: t.clientY };
     },
+    onTouchCancel: () => {
+      start.current = null;
+    },
     onTouchEnd: (e: TouchEvent) => {
       if (!start.current) return;
       const t = e.changedTouches[0];

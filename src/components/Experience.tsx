@@ -17,17 +17,20 @@ export default function Experience() {
         <h2 className="text-3xl font-semibold tracking-tight">MY EXPERIENCE</h2>
         <CarouselControls index={index} total={experiences.length} noun="experience" onChange={setIndex} />
       </div>
-      <div aria-live="polite" className="touch-pan-y" {...swipe}>
+      <p className="sr-only" aria-live="polite">
+        {`Experience ${index + 1} of ${experiences.length}: ${e.role}, ${e.company}`}
+      </p>
+      <div className="touch-pan-y" {...swipe}>
         <article className="grid gap-4 rounded-2xl border border-border-strong bg-surface p-6 md:grid-cols-[1fr_auto] md:gap-12 md:p-10">
           <div className="flex flex-col gap-1">
             <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{e.role}</h3>
             <p className="font-medium text-accent-text">{e.company}</p>
             {e.type && (
-              <p className="text-sm font-medium text-muted">
-                {e.type}{e.program ? ` · ${e.program}` : ""}
+              <p className="text-sm font-medium text-muted text-pretty">
+                {e.type}
               </p>
             )}
-            <p className="mt-4 max-w-[65ch] leading-relaxed text-muted text-justify">{e.description}</p>
+            <p className="mt-4 max-w-[58ch] leading-relaxed text-muted text-justify">{e.description}</p>
             {e.technologies && e.technologies.length > 0 && (
               <ul aria-label="Technologies used" className="mt-4 flex flex-wrap gap-3">
                 {e.technologies.map((technology) => {
@@ -36,17 +39,18 @@ export default function Experience() {
 
                   const Icon = skill.icon;
                   return (
-                    <li key={technology} aria-label={technology} title={technology}>
+                    <li key={technology} title={technology}>
                       {Icon ? (
                         <Icon aria-hidden className="size-6 text-accent-text" />
                       ) : (
                         <span
                           aria-hidden
-                          className="grid size-6 place-items-center rounded border border-accent-text px-0.5 text-[9px] font-bold leading-none text-accent-text"
+                          className="grid size-6 place-items-center rounded border border-accent-text px-0.5 text-[10px] font-bold leading-none text-accent-text"
                         >
                           {skill.mono}
                         </span>
                       )}
+                      <span className="sr-only">{technology}</span>
                     </li>
                   );
                 })}

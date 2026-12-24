@@ -102,7 +102,7 @@ The Hero section fills at least the viewport below the navbar. Below 768px it st
 - **Card:** surface fill with a thin border. On a grey section the card uses the background fill.
 - **Nav link:** muted by default; hover and active section use a surface-alt fill with foreground text. The Contact Me link is a persistent accent-filled CTA; its hover fill is surface-alt.
 - **Tech Stack:** chips wrap and are centered. The collapsed list shows 12 items below 640px and 16 items from 640px to 767px; at 768px and above it shows all items. Below 768px, a centered Show all / Show less button toggles the full list.
-- **Experience:** entries use a carousel. Internship and Bootcamp entries show their type; Bootcamp entries use “Student” as the role and may include a program name. Optional technology icons appear between the description and certificate button when an entry defines technologies. A View Certificate button appears only when a certificate URL exists; other entries do not show it.
+- **Experience:** entries use a carousel. Internship and Bootcamp entries show their type; Bootcamp entries use the program name plus “Student” as the role (for example “Full-Stack Web Development Student”) and show “Bootcamp” as their type. Optional technology icons appear between the description and certificate button when an entry defines technologies. A View Certificate button appears only when a certificate URL exists; other entries do not show it.
 - **Photo slot:** shows the photo, or a dashed placeholder until the file exists in `public/`.
 - **Focus ring:** 2px accent, offset 3px, on every focusable element.
 

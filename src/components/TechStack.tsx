@@ -11,7 +11,7 @@ export default function TechStack() {
 
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-      <h2 className="mb-10 text-3xl font-bold tracking-tight">TECH STACK</h2>
+      <h2 className="mb-10 text-3xl font-semibold tracking-tight">TECH STACK</h2>
       <ul id="tech-stack-list" className="flex flex-wrap justify-center gap-3">
         {skills.map(({ name, icon: Icon, mono }, i) => (
           // Show 12 items on mobile and 16 on tablet until the list is expanded.
@@ -19,7 +19,7 @@ export default function TechStack() {
             key={name}
             className={`${!showAll && i >= MOBILE_VISIBLE ? "max-sm:hidden" : ""} ${
               !showAll && i >= TABLET_VISIBLE ? "sm:max-md:hidden" : ""
-            } flex items-center gap-2.5 rounded-lg bg-surface px-4 py-2.5 text-xs lg:text-base font-medium`}
+            } flex items-center gap-2.5 rounded-lg bg-surface px-4 py-2.5 text-sm lg:text-base font-medium`}
           >
             {Icon ? (
               <Icon aria-hidden className="size-5 shrink-0 text-accent-text" />

@@ -22,7 +22,7 @@ export default function Photo({
   const base = `w-full ${shape} ${className}`;
   return failedSrc === src ? (
     <div role="img" aria-label={`${alt} (placeholder)`} className={`${base} grid place-items-center border-dashed bg-surface text-sm text-muted`}>
-      Add public/{src}
+      <span aria-hidden className="text-5xl font-semibold tracking-tight">DCA</span>
     </div>
   ) : (
     <Image

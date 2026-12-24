@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Darrell Chesta Adabi — Personal Portfolio
+
+A single-page portfolio presenting my background, tech stack, projects, and experience as a Computer Engineering graduate working across full-stack web development and data analysis.
+
+**Live site:** [portfolio-personal-web-weld.vercel.app](https://portfolio-personal-web-weld.vercel.app/)
+
+![Portfolio home page](public/Assets/readme-preview.png)
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router, Cache Components)
+- [React](https://react.dev) 19 with the React Compiler
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com) 4
+- [react-icons](https://react-icons.github.io/react-icons/)
+- [Geist](https://vercel.com/font) via `next/font`
+
+## Features
+
+- One page with anchored sections: Home, About, Tech Stack, Projects, Experience, and Contact.
+- Navigation that highlights the current section as you scroll.
+- Project and experience carousels with swipe support on touch screens.
+- CV link (Google Drive) in the hero and the footer.
+- Responsive layout from 320px phones to wide desktops.
+- Keyboard focus styles, screen reader labels, and reduced-motion support.
 
 ## Getting Started
 
-First, run the development server:
+Requires Node.js 20 or later.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To check a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/          Layout, global styles, and the home page
+  components/   One component per section (Hero, About, TechStack, ...)
+  data/         Skills, projects, and experiences
+public/
+  Assets/       README preview image
+  ImgAssets/    Photos and project screenshots
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Content lives in `src/data/`: edit `skills.ts`, `projects.ts`, or `experiences.ts` to change what the page shows, without touching the components.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- LinkedIn: [linkedin.com/in/chessstaa](https://www.linkedin.com/in/chessstaa/)
+- GitHub: [@chessstaaa](https://github.com/chessstaaa)
